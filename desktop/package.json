@@ -45,6 +45,11 @@
       "target": "dmg",
       "category": "public.app-category.developer-tools",
       "identity": "-"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Development",
+      "maintainer": "Codestreamlab"
     }
   }
 }
