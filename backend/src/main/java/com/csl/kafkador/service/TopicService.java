@@ -158,6 +158,10 @@ public class TopicService {
             return topic;
         } catch (ConnectionSessionExpiredException e){
             throw e;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            log.error("Topic creation interrupted for topic {} on cluster {}", topic.getName(), clusterId, e);
+            throw new KafkaAdminApiException("Topic creation interrupted: " + e.getMessage());
         } catch (ExecutionException e) {
             if (e.getCause() instanceof TopicExistsException) {
                 throw new TopicAlreadyExistsException("A topic named '" + topic.getName() + "' already exists");
